@@ -31,5 +31,5 @@ wandb/
 Thumbs.db
 
 
-
-   docs/*.pdf
+#Documentation
+docs/*.pdf
