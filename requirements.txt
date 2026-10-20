@@ -1,0 +1,14 @@
+# Dépendances directes du projet (communes au local et à Colab).
+#
+# NE PAS mettre torch / torchvision / numpy ici :
+#  - sur Colab ils sont déjà installés (build compatible avec le CUDA de la machine)
+#  - en local on installe torch CPU à part (voir README.md)
+#
+# Si tu veux figer les versions une fois que tout marche, remplace par par ex. "gymnasium==X.Y.Z"
+# avec les versions affichées par `pip list` sur Colab.
+
+gymnasium
+wandb
+matplotlib
+tqdm
+pyyaml

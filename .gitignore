@@ -1,0 +1,35 @@
+# Environnement virtuel
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Données et sorties lourdes (CIFAR-10, checkpoints, logs)
+data/
+checkpoints/
+outputs/
+runs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+
+# Secrets (clé W&B, etc.) : ne jamais committer
+.env
+*.key
+
+# Éditeur / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+
+
+   docs/*.pdf
