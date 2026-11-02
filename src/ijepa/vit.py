@@ -20,3 +20,16 @@ class Attention(nn.Module):
         return self.proj(x.transpose(1,2).reshape(B,N,D))
 
         
+class Block(nn.Module):
+    def __init__(self, dim, heads, mlp_ratio=4.0):
+        super().__init__()
+        self.n1 = nn.LayerNorm(dim)
+        self.attn = Attention(dim, heads)
+        self.n2 = nn.LayerNorm(dim)
+        hidden = int(dim * mlp_ratio)
+        self.mlp = nn.Sequential(nn.Linear(dim,hidden), nn.GELU(),nn.Linear(hidden, dim))
+
+    def forward(self,x):
+        x = x + self.attn(self.n1(x))
+        x = x + self.mlp(self.n2(x))
+        return x
